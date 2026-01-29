@@ -134,9 +134,10 @@
       <LinkLibraryDependencies>false</LinkLibraryDependencies>
     </ProjectReference>
     <PostBuildEvent>
-      <Command>xcopy /Y "$(ProjectDir)$(TargetName).ft" "C:\Users\Public\Documents\Shared Mastercam 2026\\Add-Ins\"
-xcopy /Y "$(ProjectDir)RibbonCustomization.xml" "C:\Users\Public\Documents\Shared Mastercam 2026\\Add-Ins\TrainingSupport3idm\"
-xcopy /Y /I $(SolutionDir)$(Platform)\$(Configuration)\TrainingSupport3idm*.dll "C:\Users\Public\Documents\Shared Mastercam 2026\\Add-Ins\TrainingSupport3idm\"</Command>
+      <Command>xcopy /Y "$(ProjectDir)$(TargetName).ft" "C:\Program Files\Mastercam 2026\chooks\"
+if not exist "C:\Program Files\Mastercam 2026\chooks\TrainingSupport3idm\" mkdir "C:\Program Files\Mastercam 2026\chooks\TrainingSupport3idm\"
+xcopy /Y "$(ProjectDir)RibbonCustomization.xml" "C:\Program Files\Mastercam 2026\chooks\TrainingSupport3idm\"
+xcopy /Y /I $(SolutionDir)$(Platform)\$(Configuration)\TrainingSupport3idm*.dll "C:\Program Files\Mastercam 2026\chooks\TrainingSupport3idm\"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -172,9 +173,10 @@ xcopy /Y /I $(SolutionDir)$(Platform)\$(Configuration)\TrainingSupport3idm*.dll 
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
     </Link>
     <PostBuildEvent>
-      <Command>xcopy /Y "$(ProjectDir)$(TargetName).ft" "C:\Users\Public\Documents\Shared Mastercam 2026\\Add-Ins\"
-xcopy /Y "$(ProjectDir)RibbonCustomization.xml" "C:\Users\Public\Documents\Shared Mastercam 2026\\Add-Ins\TrainingSupport3idm\"
-xcopy /Y /I $(SolutionDir)$(Platform)\$(Configuration)\TrainingSupport3idm*.dll "C:\Users\Public\Documents\Shared Mastercam 2026\\Add-Ins\TrainingSupport3idm\"</Command>
+      <Command>xcopy /Y "$(ProjectDir)$(TargetName).ft" "C:\Program Files\Mastercam 2026\chooks\"
+if not exist "C:\Program Files\Mastercam 2026\chooks\TrainingSupport3idm\" mkdir "C:\Program Files\Mastercam 2026\chooks\TrainingSupport3idm\"
+xcopy /Y "$(ProjectDir)RibbonCustomization.xml" "C:\Program Files\Mastercam 2026\chooks\TrainingSupport3idm\"
+xcopy /Y /I $(SolutionDir)$(Platform)\$(Configuration)\TrainingSupport3idm*.dll "C:\Program Files\Mastercam 2026\chooks\TrainingSupport3idm\"</Command>
     </PostBuildEvent>
     <ProjectReference>
       <LinkLibraryDependencies>false</LinkLibraryDependencies>

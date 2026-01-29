@@ -6,6 +6,7 @@
 #include "../TrainingSupport3idm.Res/resource.h"
 
 #include <CGui_ch.h>
+#include "ChangeResCl_CH.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -13,11 +14,43 @@
 static char THIS_FILE[] = __FILE__;
 #endif
 
+#pragma region Ribbon Creation
+
+/// <summary> Inserts the 3IDM Ribbon tab with Training Support group. </summary>
+/// <returns> True if it succeeds, false if it fails. </returns>
+static bool DoInsertThirdPartyRibbonTabs()
+{
+	const auto pXml = L"<?xml version=\"1.0\" encoding=\"utf-8\"?>"
+		"<Ribbon>"
+		"  <Tabs>"
+		"    <Tab Label=\"3IDM\" KeyTip=\"3\" >"
+		"      <Groups>"
+		"        <Group FTCommand=\"TrainingSupport3idm.Group\" KeyTip=\"T\" >"
+		"          <Elements>"
+		"            <Button FTCommand=\"TrainingSupport3idm.ShowPanel\" KeyTip=\"B\" LargeMode=\"Always\" />"
+		"          </Elements>"
+		"        </Group>"
+		"      </Groups>"
+		"    </Tab>"
+		"  </Tabs>"
+		"</Ribbon>";
+
+	return ::InsertThirdPartyRibbonTabs(pXml);
+}
+
+#pragma endregion
+
 #pragma region Optional Methods
 
 /// <summary> This OPTIONAL function is called by Mastercam when it loads your C-Hook Add-In. </summary>
 extern "C" __declspec(dllexport) int m_open(int)
 {
+	// Must call this prior to accessing any Resources in the C-Hook DLL!
+	ChangeResCl res(GetAddInResourceHandle());
+
+	// Insert our Ribbon tab
+	DoInsertThirdPartyRibbonTabs();
+
 	return MC_NOERROR;
 }
 
@@ -44,6 +77,12 @@ extern "C" __declspec(dllexport) int m_notify(int notify_code)
 #pragma endregion
 
 #pragma region Exported Entry Points
+
+/// <summary> Group function required for Ribbon - does nothing but must exist. </summary>
+extern "C" __declspec(dllexport) int Group(int)
+{
+	return MC_NOERROR;
+}
 
 /// <summary> Shows the Training Support panel. </summary>
 extern "C" __declspec(dllexport) int ShowPanel()
