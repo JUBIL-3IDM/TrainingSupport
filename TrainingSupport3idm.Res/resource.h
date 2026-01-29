@@ -1,0 +1,8 @@
+#pragma once
+
+#define IDD_TRAININGSUPPORT3IDM_WPF_HOST    1000
+#define IDS_HOST_DIALOG_CAPTION             1001
+
+// Ribbon strings
+#define TRAININGSUPPORT_RIBBON_GROUP        2000
+#define TRAININGSUPPORT_SHOW_PANEL          2001

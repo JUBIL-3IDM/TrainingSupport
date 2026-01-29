@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Directory.Build.props" />
+    <ClCompile Include="Applet_new.cpp" />
+    <ClCompile Include="ControllersThunk.cpp" />
+    <ClCompile Include="CHook.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="Observable\PartItem.cpp" />
+    <ClCompile Include="Observable\UiManager.cpp" />
+    <ClCompile Include="pch.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Applet.h" />
+    <ClInclude Include="ControllersThunk.h" />
+    <ClInclude Include="CHook.h" />
+    <ClInclude Include="Observable\IPartItem.h" />
+    <ClInclude Include="Observable\IPartItemCollection.h" />
+    <ClInclude Include="Observable\IUiManager.h" />
+    <ClInclude Include="Observable\PartItem.h" />
+    <ClInclude Include="Observable\PartItemCollection.h" />
+    <ClInclude Include="Observable\UiManager.h" />
+    <ClInclude Include="resource.h" />
+    <ClInclude Include="pch.h" />
+    <ClInclude Include="targetver.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="TrainingSupport3idm.AddIn.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="TrainingSupport3idm.AddIn.ft" />
+    <None Include="RibbonCustomization.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\TrainingSupport3idm.Controllers\TrainingSupport3idm.Controllers.vcxproj">
+      <Project>{c3d4e5f6-3456-789a-bcde-f01234567890}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\TrainingSupport3idm.Res\TrainingSupport3idm.Res.vcxproj">
+      <Project>{b2c3d4e5-2345-6789-abcd-ef0123456789}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectName>TrainingSupport3idm.AddIn</ProjectName>
+    <ProjectGuid>{a1b2c3d4-1234-5678-9abc-def012345678}</ProjectGuid>
+    <RootNamespace>TrainingSupport3idm</RootNamespace>
+    <Keyword>MFCDLLProj</Keyword>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseOfMfc>Dynamic</UseOfMfc>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <LocalDebuggerCommand>$(MastercamDir)mastercam.exe</LocalDebuggerCommand>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseOfMfc>Dynamic</UseOfMfc>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+    <LocalDebuggerCommand>$(MastercamDir)mastercam.exe</LocalDebuggerCommand>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <LocalDebuggerWorkingDirectory>$(MastercamDir)</LocalDebuggerWorkingDirectory>
+  </PropertyGroup>
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(SolutionDir)$(Platform)\$(Configuration)\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(ProjectDir)obj\$(Platform)\$(Configuration)\</IntDir>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkIncremental>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(SolutionDir)$(Platform)\$(Configuration)\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(Platform)\$(Configuration)\</IntDir>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <PostBuildEventUseInBuild>true</PostBuildEventUseInBuild>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <PostBuildEventUseInBuild>true</PostBuildEventUseInBuild>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Midl>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <MkTypLibCompatible>false</MkTypLibCompatible>
+    </Midl>
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(SDKDir);$(SDKDir)interfaces;$(SDKDir)interfaces\GeomSld;$(SDKDir)interfaces\CoreUtilities;$(SDKDir)interfaces\gui;$(SDKDir)interfaces\guibase;$(SDKDir)interfaces\corebase;$(SDKDir)interfaces\core;$(SDKDir)interfaces\CHookAPI;$(SDKDir)interfaces\CHookAPI\CHookAPI;$(SDKDir)interfaces\CHookAPI\Database;$(SDKDir)interfaces\CHookAPI\IO;$(SDKDir)interfaces\CHookAPI\Math;$(SDKDir)interfaces\CHookAPI\Support;$(SDKDir)interfaces\control;$(SDKDir)interfaces\geomsld;$(SDKDir)interfaces\lathe;$(SDKDir)interfaces\machinedef;$(SDKDir)interfaces\mill;$(SDKDir)interfaces\post;$(SDKDir)interfaces\msurf;$(SDKDir)interfaces\wire;$(SDKDir)interfaces\uictrls;$(SDKDir)interfaces\tlcore;$(SDKDir)interfaces\tool;$(SDKDir)interfaces\Math;$(SDKDir)interfaces\curvesurfgeom;$(SDKDir)interfaces\systypes;$(SDKDir)interfaces\bnci;$(SDKDir)interfaces\mcamlicense;$(SDKDir)interfaces\McIPC;$(SDKDir)interfaces\ObservableFramework;$(SDKDir)interfaces\ManagedUI.Interop;$(SDKDir)interfaces\ManagedUI.Native;$(SDKDir)NGP\Core\gaf\base\misc\h;$(SDKDir)NGP\Core\h;$(SDKDir)3rdParty\BCGCBPro\src;$(SDKDir)interfaces\Core\Viewsheets;$(SDKDir)interfaces\Graphics;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN64;_WINDOWS;_DEBUG;_AFXEXT;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <MinimalRebuild>false</MinimalRebuild>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <AdditionalOptions>/FS %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Culture>0x0409</Culture>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Link>
+      <AdditionalDependencies>Cnc.Utilities.Core.lib;Cnc.Utilities.Core.Windows.lib;CHookAPI.lib;Mastercam.lib;MCCore.lib;MCCoreBase.lib;TlCore.lib;MCTool.lib;UICtrls.lib;MCGuiBase.lib;SysTypes.lib;Cnc.Math.Windows.lib;Cnc.Math.Partition.Windows.lib;MCKernel.lib;MCMill.lib;MCMachineDef.lib;MCGeomSld.lib;MCMSurf.lib;MCCurveSurfGeom.lib;bnci.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(SDKDir)$(PlatformTarget)\$(Configuration);$(SDKDir)3rdParty\BCGCBPro\libx64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <GenerateDebugInformation>DebugFastLink</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+    <PostBuildEvent>
+      <Command>xcopy /Y "$(ProjectDir)$(TargetName).ft" "C:\Users\Public\Documents\Shared Mastercam 2026\\Add-Ins\"
+xcopy /Y "$(ProjectDir)RibbonCustomization.xml" "C:\Users\Public\Documents\Shared Mastercam 2026\\Add-Ins\TrainingSupport3idm\"
+xcopy /Y /I $(SolutionDir)$(Platform)\$(Configuration)\TrainingSupport3idm*.dll "C:\Users\Public\Documents\Shared Mastercam 2026\\Add-Ins\TrainingSupport3idm\"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Midl>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <MkTypLibCompatible>false</MkTypLibCompatible>
+    </Midl>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(SDKDir);$(SDKDir)interfaces;$(SDKDir)interfaces\GeomSld;$(SDKDir)interfaces\CoreUtilities;$(SDKDir)interfaces\gui;$(SDKDir)interfaces\guibase;$(SDKDir)interfaces\corebase;$(SDKDir)interfaces\core;$(SDKDir)interfaces\CHookAPI;$(SDKDir)interfaces\CHookAPI\CHookAPI;$(SDKDir)interfaces\CHookAPI\Database;$(SDKDir)interfaces\CHookAPI\IO;$(SDKDir)interfaces\CHookAPI\Math;$(SDKDir)interfaces\CHookAPI\Support;$(SDKDir)interfaces\control;$(SDKDir)interfaces\geomsld;$(SDKDir)interfaces\lathe;$(SDKDir)interfaces\machinedef;$(SDKDir)interfaces\mill;$(SDKDir)interfaces\post;$(SDKDir)interfaces\msurf;$(SDKDir)interfaces\wire;$(SDKDir)interfaces\uictrls;$(SDKDir)interfaces\tlcore;$(SDKDir)interfaces\tool;$(SDKDir)interfaces\Math;$(SDKDir)interfaces\curvesurfgeom;$(SDKDir)interfaces\systypes;$(SDKDir)interfaces\bnci;$(SDKDir)interfaces\mcamlicense;$(SDKDir)interfaces\McIPC;$(SDKDir)interfaces\ObservableFramework;$(SDKDir)interfaces\ManagedUI.Interop;$(SDKDir)interfaces\ManagedUI.Native;$(SDKDir)NGP\Core\gaf\base\misc\h;$(SDKDir)NGP\Core\h;$(SDKDir)3rdParty\BCGCBPro\src;$(SDKDir)interfaces\Core\Viewsheets;$(SDKDir)interfaces\Graphics;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN64;_WINDOWS;NDEBUG;_AFXEXT;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <WarningLevel>Level4</WarningLevel>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <AdditionalOptions>/FS %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Culture>0x0409</Culture>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Link>
+      <AdditionalDependencies>Cnc.Utilities.Core.lib;Cnc.Utilities.Core.Windows.lib;CHookAPI.lib;Mastercam.lib;MCCore.lib;MCCoreBase.lib;TlCore.lib;MCTool.lib;UICtrls.lib;MCGuiBase.lib;SysTypes.lib;Cnc.Math.Windows.lib;Cnc.Math.Partition.Windows.lib;MCKernel.lib;MCMill.lib;MCMachineDef.lib;MCGeomSld.lib;MCMSurf.lib;MCCurveSurfGeom.lib;bnci.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(SDKDir)$(PlatformTarget)\$(Configuration);$(SDKDir)3rdParty\BCGCBPro\libx64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+    </Link>
+    <PostBuildEvent>
+      <Command>xcopy /Y "$(ProjectDir)$(TargetName).ft" "C:\Users\Public\Documents\Shared Mastercam 2026\\Add-Ins\"
+xcopy /Y "$(ProjectDir)RibbonCustomization.xml" "C:\Users\Public\Documents\Shared Mastercam 2026\\Add-Ins\TrainingSupport3idm\"
+xcopy /Y /I $(SolutionDir)$(Platform)\$(Configuration)\TrainingSupport3idm*.dll "C:\Users\Public\Documents\Shared Mastercam 2026\\Add-Ins\TrainingSupport3idm\"</Command>
+    </PostBuildEvent>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

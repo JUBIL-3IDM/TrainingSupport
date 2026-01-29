@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ImportGroup Label="PropertySheets" />
+  <PropertyGroup Label="UserMacros">
+    <MastercamDir>C:\Program Files\Mastercam 2026\</MastercamDir>
+    <SDKDir>C:\Program Files\Mastercam 2026\sdk\</SDKDir>
+    <VCToolsVersion>14.44.35207</VCToolsVersion>
+    <VCInstallDir>C:\Program Files\Microsoft Visual Studio\2022\Community\VC\</VCInstallDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <BuildMacro Include="SDKDir">
+      <Value>$(SDKDir)</Value>
+    </BuildMacro>
+	<BuildMacro Include="MastercamDir">
+      <Value>$(MastercamDir)</Value>
+    </BuildMacro>
+  </ItemGroup>
+</Project>

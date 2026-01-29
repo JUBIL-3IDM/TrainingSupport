@@ -1,0 +1,4 @@
+#pragma once
+
+#define IDD_TRAININGSUPPORT3IDM_WPF_HOST    1000
+#define IDS_HOST_DIALOG_CAPTION             1001

@@ -1,0 +1,18 @@
+# -------------------------------------------
+# Mastercam C++ Add-In Function Table File
+#
+# TrainingSupport3idm.FT
+# -------------------------------------------
+
+APPLICATION "_TrainingSupport3idm_"
+
+# Point to the locations of your function and resource libraries.
+FUNC_DLL "chooks\TrainingSupport3idm\TrainingSupport3idm.AddIn.dll"
+
+# The CATEGORY defines the name of the category your C-Hook add-in.
+CATEGORY "Training Support"
+
+# The FUNCTION CPP block specifies the name of your entry point function
+FUNCTION CPP "ShowPanel"
+ TIP  "Open Training Support Parts Browser"
+END_FUNCTION

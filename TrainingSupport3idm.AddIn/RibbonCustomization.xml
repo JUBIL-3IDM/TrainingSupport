@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RibbonCustomization xmlns="http://www.mastercam.com/RibbonXml">
+  <Tabs>
+    <Tab Name="Tab3IDM" Label="3IDM">
+      <Groups>
+        <Group Name="TrainingSupport3idm.Group"
+               Label="Training Support"
+               ScreenTip="Training Support Parts Browser"
+               ShowDialogBoxLauncher="false">
+          <Controls>
+            <Button Name="TrainingSupport3idm.ShowPanel"
+                    Label="Browse Parts"
+                    ScreenTip="Open Parts Browser"
+                    SuperTip="Opens the Training Support parts browser panel to browse and load parts from a folder."
+                    Image="LargeImage:folder_open_32"
+                    Size="Large"
+                    FTFunction="TrainingSupport3idm.ShowPanel" />
+          </Controls>
+        </Group>
+      </Groups>
+    </Tab>
+  </Tabs>
+</RibbonCustomization>

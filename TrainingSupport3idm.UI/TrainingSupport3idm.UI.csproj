@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <Platforms>x64</Platforms>
+    <ProjectGuid>{d4e5f6a7-4567-89ab-cdef-012345678901}</ProjectGuid>
+    <WarningLevel>4</WarningLevel>
+    <Deterministic>false</Deterministic>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <UseWpf>true</UseWpf>
+  </PropertyGroup>
+  <Import Project="$(ProjectDir)..\TrainingSupport3idm.AddIn\Directory.Build.props" />
+  <ItemGroup>
+    <Reference Include="CNCSoftware.Controls">
+      <HintPath Condition="'$(Configuration)' == 'Debug'">$(SDKDir)$(Platform)\$(Configuration)\ManagedUI\CNCSoftware.Controls.dll</HintPath>
+      <HintPath Condition="'$(Configuration)' == 'Release'">$(MastercamDir)\ManagedUI\CNCSoftware.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="CNCSoftware.MVVM">
+      <HintPath Condition="'$(Configuration)' == 'Debug'">$(SDKDir)$(Platform)\$(Configuration)\ManagedUI\CNCSoftware.MVVM.dll</HintPath>
+      <HintPath Condition="'$(Configuration)' == 'Release'">$(MastercamDir)\ManagedUI\CNCSoftware.MVVM.dll</HintPath>
+    </Reference>
+    <Reference Include="ManagedUI.Shared">
+      <HintPath Condition="'$(Configuration)' == 'Debug'">$(SDKDir)$(Platform)\$(Configuration)\ManagedUI\ManagedUI.Shared.dll</HintPath>
+      <HintPath Condition="'$(Configuration)' == 'Release'">$(MastercamDir)\ManagedUI\ManagedUI.Shared.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Resources.Extensions" Version="4.6.0" />
+  </ItemGroup>
+</Project>
